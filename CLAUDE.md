@@ -77,4 +77,14 @@ Later:
 
 ## Commands
 
-None yet. Add setup, run, test and eval commands here as they appear.
+Needs [uv](https://docs.astral.sh/uv/).
+
+```
+uv sync                  install everything
+cp .env.example .env     then fill in the keys
+uv run ruff check .      lint
+uv run ruff format .     format
+uv run pytest            tests (they cannot reach the internet)
+```
+
+GitHub runs the lint, format and test checks on every pull request. Add run and eval commands here as they appear.
