@@ -22,7 +22,7 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # Import from src the way mini-rag does: `from schemas.claim import ...`
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 # Tests may only connect to this machine, so they can never call a real model.
 addopts = "--allow-hosts=127.0.0.1,::1"
 
