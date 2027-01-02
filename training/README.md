@@ -2,7 +2,7 @@
 
 Invented Egyptian Arabic accident stories with the correct `ClaimRecord`, for fine-tuning the small model that turns a story into JSON.
 
-Status: a first sample for review. The labelling rules below are proposed, not approved.
+Status: the first 500 examples. The 29 stories Ahmed reviewed are the test set, in `eval/stories.jsonl`.
 
 ## Format
 
@@ -26,11 +26,9 @@ There is no prompt or chat format in the data, so it works with any model. A tra
 - **location** and **driver_words:** copied exactly from the story, spelling mistakes included.
 - **accident_type:** the first impact decides. Use `other` if nothing fits.
 - **damaged_parts:** only the driver's own car, and only parts they named. "من قدام اتبهدلت" names no part. Two parts get two entries, even if both have the same `part` value.
-- **other_party_involved:** `property` is something fixed, such as a pole or wall. `nobody` only if the driver said no one else was there.
+- **other_party_involved:** `property` is something fixed, such as a pole or wall. `road_hazard` is a hole, a speed bump or something lying on the road. `nobody` only if the driver said no one else was there.
 - **injuries_reported:** counts anyone in the accident. "الحمد لله" alone does not say that nobody was hurt.
 - **description_summary:** one or two English sentences with only facts from the story.
-
-Open: an animal and a hole in the road have no matching `other_party_involved` value, so it is null for now.
 
 ## Keep separate from evaluation
 
@@ -39,5 +37,5 @@ Never copy a story from `eval/stories.jsonl` into this folder, or the eval score
 ## Check
 
 ```
-uv run python training/check_data.py training/data/sample.jsonl
+uv run python training/check_data.py training/data/train.jsonl
 ```

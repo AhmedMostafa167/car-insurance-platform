@@ -1,6 +1,6 @@
 """Check training examples before they are used for fine-tuning.
 
-uv run python training/check_data.py training/data/sample.jsonl
+uv run python training/check_data.py training/data/train.jsonl
 """
 
 import json
@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 
 from schemas.claim import ClaimRecord  # noqa: E402
 
-EVAL_STORIES = Path(__file__).parents[1] / "eval" / "stories.jsonl"
+EVAL_STORIES = Path(__file__).resolve().parents[1] / "eval" / "stories.jsonl"
 
 
 class TrainingExample(BaseModel):
@@ -49,7 +49,8 @@ def find_problems(example: TrainingExample) -> list[str]:
 def load_examples(path: Path) -> list[TrainingExample]:
     """Read a JSONL file. Raises ValueError on any row that breaks the schema or a rule."""
     examples = []
-    seen_ids, seen_stories = set(), _eval_stories()
+    seen_ids = set()
+    seen_stories = set() if path.resolve() == EVAL_STORIES else _eval_stories()
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         row = json.loads(line)
         if "missing_fields" in row["record"]:

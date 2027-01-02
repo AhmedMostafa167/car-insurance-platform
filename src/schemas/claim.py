@@ -63,6 +63,8 @@ class OtherParty(StrEnum):
     VEHICLE = "vehicle"
     PERSON = "person"
     PROPERTY = "property"
+    ANIMAL = "animal"
+    ROAD_HAZARD = "road_hazard"
     NOBODY = "nobody"
 
 
@@ -111,7 +113,9 @@ class ClaimRecord(BaseModel):
     )
     other_party_involved: OtherParty | None = Field(
         default=None,
-        description="What else was in the accident. 'nobody' only if the driver said so. "
+        description="What else was in the accident. 'property' is something fixed, such as a wall. "
+        "'road_hazard' is something on the road, such as a hole. "
+        "'nobody' only if the driver said so. "
         "Null if the driver did not say.",
     )
     injuries_reported: bool | None = Field(

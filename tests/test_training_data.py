@@ -5,13 +5,18 @@ import pytest
 
 from training.check_data import load_examples
 
-DATA = Path(__file__).parents[1] / "training" / "data"
+ROOT = Path(__file__).parents[1]
+DATA_FILES = [
+    ROOT / "eval" / "stories.jsonl",
+    *sorted((ROOT / "training" / "data").glob("*.jsonl")),
+]
 
 
 @pytest.fixture
 def row():
-    first_line = (DATA / "sample.jsonl").read_text(encoding="utf-8").splitlines()[0]
-    return json.loads(first_line)
+    first_line = DATA_FILES[0].read_text(encoding="utf-8").splitlines()[0]
+    example = json.loads(first_line)
+    return {**example, "story": example["story"] + " شكرا."}
 
 
 def write(tmp_path, *rows):
@@ -20,7 +25,7 @@ def write(tmp_path, *rows):
     return path
 
 
-@pytest.mark.parametrize("path", sorted(DATA.glob("*.jsonl")), ids=lambda path: path.name)
+@pytest.mark.parametrize("path", DATA_FILES, ids=lambda path: path.name)
 def test_data_files_pass_every_check(path):
     assert load_examples(path)
 
