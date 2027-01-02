@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Replies from candidate models, made by eval/compare_models.py
+eval/results/

@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2027-01-02: candidate models for story to JSON
+
+- Decision (Ahmed): compare five small models before fine-tuning any: Nile-Chat-4B, Jais-3-3.7B, Gemma 4 E4B, NileChat-3B and Karnak-6B. Nile-Chat-4B is the favourite to start from, because much of its training text is Egyptian audio and video transcripts.
+- Method: the same plain prompt for all, no fine-tuning, on the 29 stories in `eval/stories.jsonl`. Jais also runs in its recommended long-thinking mode, to see if reasoning helps.
+- How to run: `eval/compare_models.ipynb`. No results yet.
+- Limit: 29 stories can only show large differences between models.
+
 ## 2027-01-02: test stories and two new values
 
 - Decision (Ahmed): the 29 sample stories are good, and are the test set for comparing candidate models. They moved to `eval/stories.jsonl` and must never be used for training.

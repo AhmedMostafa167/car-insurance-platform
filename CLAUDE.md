@@ -87,4 +87,6 @@ uv run ruff format .     format
 uv run pytest            tests (they cannot reach the internet)
 ```
 
+`eval/compare_models.ipynb` runs the candidate models on `eval/stories.jsonl` and scores them. It needs a GPU, so open it on Kaggle or Colab.
+
 GitHub runs the lint, format and test checks on every pull request. Add run and eval commands here as they appear.
